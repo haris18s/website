@@ -1,0 +1,39 @@
+body {
+  min-height: 100vh;
+  background: #212534;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  box-sizing: border-box;
+}
+
+.weather-container {
+  display: grid;
+  grid-template-areas: 
+    "top top ."
+    "main main ."
+    "info info info" 
+ ;
+  grid-template-columns: 1fr 1fr 1ft;
+  gap: 1rem;
+  margin-top: 1rem;
+  color:wheat;
+}
+.top-box { grid-area:top; }
+.main-box { grid-area: main; }
+
+.info-box { 
+  grid-area: info;
+  display: flex;
+  gap: 1rem;
+}
+
+.info-card {
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  flex: 1;
+  color:rgb(79, 77, 77);
+}

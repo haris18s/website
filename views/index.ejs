@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather API</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+
+  
+
+<form method="POST" action="/">
+  <div class="container">
+    <input type="text" name="location" placeholder="City/Town">
+        <button type="submit">Search</button>
+  </div>
+</form>
+<% if (location && hassearched) { %>
+
+ <div class="weather-container">
+
+  <div class="top-box">
+  <h1> <%= location %>  Weather Forecast</h1>
+  <h1> Time <%=responseData.headers.date.split(" ").slice(1,3).join(" ") %> </h1>
+  </div>
+  
+ <div class="main-box">
+  <h1>Main temp <%=responseData.data.main.temp %> </h1>
+  </div>
+
+  <div class="info-box">
+
+    <div class="info-card">
+      <h2>Temp feels <br> <%=responseData.data.main.feels_like %> </h2>      
+    </div>
+      <div class="info-card">
+      <h2>Humidity: <br> <%=responseData.data.main.humidity %> %</h2>   
+    </div>
+    <div class="info-card">
+        <h2>Pressure <br> <%=responseData.data.main.pressure %> Pa</h2>   
+
+    </div>
+        <div class="info-card">
+        <h2>Wind Speed: <br> <%=responseData.data.wind.speed %> m/s</h2>   
+
+    </div>
+  </div>
+
+
+</div> 
+<% } %>
+
+</body>
+</html>
